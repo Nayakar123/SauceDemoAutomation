@@ -2,8 +2,8 @@ class Cart {
   constructor(page) {
     this.cartLink = page.locator('[data-test="shopping-cart-link"]');
     this.itemNames = page.locator('[data-test="inventory-item-name"]');
-    this.cartItem = page.locator('[data-test="inventory-item-name"]');
-    this.checkout = page.locator("button", { name: Checkout });
+    this.cartItem = page.locator('[data-test="inventory-item"]');
+    this.checkout = page.getByRole("button", { name: "Checkout" });
     this.firstName = page.locator('[data-test="firstName"]');
     this.lastName = page.locator('[data-test="lastName"]');
     this.zipCode = page.locator('[data-test="postalCode"]');
@@ -11,7 +11,7 @@ class Cart {
     this.subTotal = page.locator('[data-test="subtotal-label"]');
     this.taxTotal = page.locator('[data-test="tax-label"]');
     this.total = page.locator('[data-test="total-label"]');
-    this.finsih = page.locator('[data-test="finish"]');
+    this.finishButton = page.locator('[data-test="finish"]');
     this.confirmMessage = page.locator('[data-test="complete-header"]');
   }
 
@@ -37,7 +37,7 @@ class Cart {
   }
 
   async clickCheckout() {
-    await this.checkout().click;
+    await this.checkout.click();
   }
 
   async fillUserInformation(firstName, lastName, zipCode) {
@@ -47,7 +47,7 @@ class Cart {
   }
 
   async clickContinue() {
-    await this.clickContinue.click();
+    await this.clickContinueButton.click();
   }
 
   async getSubTotal() {
@@ -66,7 +66,7 @@ class Cart {
   }
 
   async clickFinishButton() {
-    await this.clickFinishButton().click();
+    await this.finishButton.click();
   }
 }
 module.exports = { Cart };

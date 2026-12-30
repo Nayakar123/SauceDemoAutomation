@@ -19,7 +19,6 @@ test("Sauce Demo Page Successful Login using Valid Credentials @smoke", async ({
     userDeatils.standardUser.userName,
     userDeatils.standardUser.password,
   );
-  // await expect(page).toHaveURL(/\/inventory\.html$/);
-  await expect(page).toHaveURL(constants.urls.inventroryURL);
+  await expect(page).toHaveURL(/\/inventory\.html$/);
   await expect(page.locator(".title")).toHaveText(constants.text.productTitle);
 });

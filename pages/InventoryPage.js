@@ -1,7 +1,7 @@
 class Inventory {
   constructor(page) {
     this.inventoryItems = page.locator('[data-test="inventory-item"]');
-    this.cartCount = page.locator(".shopping_cart_link");
+    this.cartCount = page.locator(".shopping_cart_badge");
     this.sortDropDown = page.locator('[data-test="product-sort-container"]');
     this.itemPrices = page.locator('[data-test="inventory-item-price"]');
   }

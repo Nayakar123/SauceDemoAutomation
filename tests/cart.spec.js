@@ -29,11 +29,11 @@ test.beforeEach(async ({ page }) => {
 test("Product which is added should apear in the cart page", async ({
   page,
 }) => {
-  inventory.addProductToCart(constants.text.sauceLabBackBag);
-  inventory.addProductToCart(constants.text.sauceLabBikeLight);
+  await inventory.addProductToCart(constants.text.sauceLabBackBag);
+  await inventory.addProductToCart(constants.text.sauceLabBikeLight);
   await cart.goToCart();
-  //   await expect(page).toHaveURL(/\/cart\.html$/);
-  await expect(page).toHaveURL(constants.urls.cartURL);
+  await expect(page).toHaveURL(/\/cart\.html$/);
+  // await expect(page).toHaveURL(constants.urls.cartURL);
   const itemName = await cart.getAllCartProductsDetails();
   expect(itemName).toEqual([
     constants.text.sauceLabBackBag,
@@ -42,20 +42,20 @@ test("Product which is added should apear in the cart page", async ({
 });
 
 test("Remove the product from the cart page", async ({ page }) => {
-  inventory.addProductToCart(constants.text.sauceLabBackBag);
-  inventory.addProductToCart(constants.text.sauceLabBikeLight);
+  await inventory.addProductToCart(constants.text.sauceLabBackBag);
+  await inventory.addProductToCart(constants.text.sauceLabBikeLight);
   await cart.goToCart();
   await cart.removeProduct(constants.text.sauceLabBikeLight);
   const count = await cart.getCartCountAfterRemove();
   expect(count).toBe(1);
 
   const remainingItems = await cart.getAllCartProductsDetails();
-  expect(remainingItems).toEqual(constants.text.sauceLabBikeLight);
+  expect(remainingItems).toEqual([constants.text.sauceLabBackBag]);
 });
 
 test("Add product to cart and checkout", async ({ page }) => {
-  inventory.addProductToCart(constants.text.sauceLabBackBag);
-  inventory.addProductToCart(constants.text.sauceLabBikeLight);
+  await inventory.addProductToCart(constants.text.sauceLabBackBag);
+  await inventory.addProductToCart(constants.text.sauceLabBikeLight);
   await cart.goToCart();
 
   await cart.clickCheckout();
@@ -65,7 +65,8 @@ test("Add product to cart and checkout", async ({ page }) => {
     constants.chckoutUserDetails.zipCode,
   );
   await cart.clickContinue();
-  await expect(page).toHaveURL(constants.urls.checkOutURL);
+  //await expect(page).toHaveURL(constants.urls.checkOutURL);
+  await expect(page).toHaveURL(/\/checkout-step-two\.html$/);
 
   const subTotal = await cart.getSubTotal();
   const taxTotal = await cart.getTax();
@@ -73,8 +74,9 @@ test("Add product to cart and checkout", async ({ page }) => {
 
   expect(total).toBeCloseTo(subTotal + taxTotal, 2);
 
-  cart.clickFinishButton();
+  await cart.clickFinishButton();
 
-  await expect(page).toHaveURL(constants.urls.finalURL);
+  await expect(page).toHaveURL(/\/checkout-complete\.html$/);
+  //await expect(page).toHaveURL(constants.urls.finalURL);
   await expect(cart.confirmMessage).toHaveText("Thank you for your order!");
 });
