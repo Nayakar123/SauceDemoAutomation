@@ -1,5 +1,6 @@
 class Cart {
   constructor(page) {
+    //Page Locators
     this.cartLink = page.locator('[data-test="shopping-cart-link"]');
     this.itemNames = page.locator('[data-test="inventory-item-name"]');
     this.cartItem = page.locator('[data-test="inventory-item"]');
